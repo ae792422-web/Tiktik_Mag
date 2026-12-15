@@ -67,7 +67,7 @@
       <div class="flex items-center gap-3 flex-wrap">
         <span class="inline-flex items-center gap-1.5 font-bold text-emerald-400">
           <span class="w-2 h-2 rounded-full bg-taktik-green animate-pulse"></span>
-          الثلاثاء 15 ديسمبر 2026
+          <span id="liveDateText">الأربعاء 16 ديسمبر 2026</span>
         </span>
         <span class="hidden sm:inline text-slate-500">|</span>
         <span class="hidden sm:inline text-slate-300">تكتيك ما وراء اللعبة — أخبار • حوارات • تحقيقات</span>
@@ -1051,7 +1051,20 @@
       try {
         localStorage.setItem("taktik_dark", document.documentElement.classList.contains("dark") ? "1" : "0");
       } catch (e) {}
-      updateDarkIcons();
+      function updateLiveDate() {
+      const days = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+      const months = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+      const now = new Date();
+      const formatted = `${days[now.getDay()]} ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+      const el = document.getElementById("liveDateText");
+      if (el && el.textContent !== formatted) {
+        el.textContent = formatted;
+      }
+    }
+
+    updateLiveDate();
+    setInterval(updateLiveDate, 30000);
+    updateDarkIcons();
     });
 
     document.getElementById("closeModalBtn").addEventListener("click", () => {
