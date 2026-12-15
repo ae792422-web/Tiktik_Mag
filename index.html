@@ -165,6 +165,7 @@
           <button type="button" data-match-filter="all" class="match-filter-btn px-2.5 py-1 rounded bg-taktik-green text-white font-bold">الكل</button>
           <button type="button" data-match-filter="egy" class="match-filter-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold">الدوري المصري</button>
           <button type="button" data-match-filter="ucl" class="match-filter-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold">دوري أبطال أوروبا</button>
+          <button type="button" data-match-filter="epl" class="match-filter-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold">الدوري الإنجليزي</button>
           <button type="button" data-match-filter="laliga" class="match-filter-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold">الدوري الإسباني</button>
         </div>
       </div>
@@ -392,11 +393,19 @@
         <p id="modalSubtitle" class="hidden text-sm font-bold text-taktik-green dark:text-emerald-400 leading-relaxed"></p>
         <div class="flex items-center justify-between flex-wrap gap-2 text-xs text-slate-500 dark:text-slate-400 border-y border-slate-100 dark:border-slate-800 py-2.5">
           <span><strong id="modalAuthor" class="text-slate-800 dark:text-slate-200"></strong></span>
-          <div class="flex items-center gap-2">
-            <button id="modalSaveBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold text-slate-700 dark:text-slate-200 transition">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button id="modalSaveBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold text-slate-700 dark:text-slate-200 transition">
               حفظ
             </button>
-            <button id="modalShareBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-taktik-ink text-white hover:bg-slate-800 font-bold transition">
+            <button id="modalWhatsappBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5.016-4.375-5.172-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375s.406 0 .578.016c.188.016.438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.281.5-.141.172-.297.391-.422.516-.141.141-.281.297-.125.578.156.281.703 1.156 1.516 1.875 1.047.922 1.922 1.219 2.203 1.359.281.141.438.125.609-.063.172-.188.703-.828.891-1.109.188-.281.375-.234.625-.141.25.094 1.609.766 1.891.906.281.141.469.203.531.328.063.125.063.719-.188 1.422z"/></svg>
+              واتساب
+            </button>
+            <button id="modalFacebookBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold transition">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+              فيسبوك
+            </button>
+            <button id="modalShareBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-taktik-ink text-white hover:bg-slate-800 font-bold transition">
               نسخ الرابط
             </button>
           </div>
@@ -568,7 +577,11 @@
       { league: "laliga", leagueName: "الدوري الإسباني", home: "ريال مدريد", away: "أوساسونا", score: "5 - 0", status: "انتهت" },
       { league: "laliga", leagueName: "الدوري الإسباني", home: "مالقا", away: "برشلونة", score: "0 - 6", status: "انتهت" },
       { league: "laliga", leagueName: "الدوري الإسباني", home: "إشبيلية", away: "مالقا", score: "6 - 1", status: "انتهت" },
-      { league: "laliga", leagueName: "الدوري الإسباني", home: "أتلتيكو مدريد", away: "ريال بيتيس", score: "5 - 6", status: "انتهت" }
+      { league: "laliga", leagueName: "الدوري الإسباني", home: "أتلتيكو مدريد", away: "ريال بيتيس", score: "5 - 6", status: "انتهت" },
+      { league: "epl", leagueName: "الدوري الإنجليزي", home: "أرسنال", away: "بورنموث", score: "4 - 1", status: "انتهت" },
+      { league: "epl", leagueName: "الدوري الإنجليزي", home: "مانشستر سيتي", away: "تشيلسي", score: "3 - 3", status: "انتهت" },
+      { league: "epl", leagueName: "الدوري الإنجليزي", home: "ليفربول", away: "ليدز يونايتد", score: "0 - 0", status: "انتهت" },
+      { league: "epl", leagueName: "الدوري الإنجليزي", home: "أرسنال", away: "مانشستر يونايتد", score: "6:30 م", status: "20 ديسمبر" }
     ];
 
     let EGY_STANDINGS = [
@@ -1238,7 +1251,8 @@
       "Deportivo La Coruna": "ديبورتيفو لاكورونيا",
       "Girona": "جيرونا",
       "Mallorca": "مايوركا",
-      "Las Palmas": "لاس بالماس"
+      "Las Palmas": "لاس بالماس",
+      "Coventry City": "كوفنتري سيتي"
     };
 
     function trTeam(name) {
@@ -1357,13 +1371,14 @@
       const badge = document.getElementById("liveApiBadge");
       if (badge) badge.textContent = "جاري التحديث...";
       try {
-        const [egyT, eplT, uclT, laligaT, egyM, uclM, laligaM] = await Promise.allSettled([
+        const [egyT, eplT, uclT, laligaT, egyM, uclM, eplM, laligaM] = await Promise.allSettled([
           fetchTable(4829, "2026-2027"),
           fetchTable(4328, "2026-2027"),
           fetchTable(4480, "2026-2027"),
           fetchTable(4335, "2026-2027"),
           fetchLeagueEvents(4829, "egy", "الدوري المصري"),
           fetchLeagueEvents(4480, "ucl", "دوري أبطال أوروبا"),
+          fetchLeagueEvents(4328, "epl", "الدوري الإنجليزي"),
           fetchLeagueEvents(4335, "laliga", "الدوري الإسباني")
         ]);
 
@@ -1376,6 +1391,7 @@
         const combinedMatches = [];
         if (egyM.status === "fulfilled" && Array.isArray(egyM.value)) combinedMatches.push(...egyM.value);
         if (uclM.status === "fulfilled" && Array.isArray(uclM.value)) combinedMatches.push(...uclM.value);
+        if (eplM.status === "fulfilled" && Array.isArray(eplM.value)) combinedMatches.push(...eplM.value);
         if (laligaM.status === "fulfilled" && Array.isArray(laligaM.value)) combinedMatches.push(...laligaM.value);
         if (combinedMatches.length > 0) {
           MATCHES = combinedMatches;
@@ -1418,8 +1434,25 @@
       toggleSaveArticle(state.activeArticleId);
     });
 
+    function getActiveArticleUrl() {
+      return window.location.href.split("#")[0] + "#" + (state.activeArticleId || "");
+    }
+
+    document.getElementById("modalWhatsappBtn").addEventListener("click", () => {
+      const art = ARTICLES.find(a => a.id === state.activeArticleId);
+      const url = getActiveArticleUrl();
+      const text = art ? `${art.title} — مجلة تكتيك
+${url}` : url;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("modalFacebookBtn").addEventListener("click", () => {
+      const url = getActiveArticleUrl();
+      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, "_blank", "noopener,noreferrer");
+    });
+
     document.getElementById("modalShareBtn").addEventListener("click", () => {
-      const url = window.location.href.split("#")[0] + "#" + (state.activeArticleId || "");
+      const url = getActiveArticleUrl();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).then(() => showToast("تم نسخ الرابط")).catch(() => fallbackCopy(url));
       } else {
@@ -1474,6 +1507,10 @@
     renderMainContent();
     syncLiveSportsData(false);
     setInterval(() => syncLiveSportsData(false), 300000);
+    if (window.location.hash) {
+      const hashId = window.location.hash.slice(1);
+      if (ARTICLES.some(a => a.id === hashId)) openArticleModal(hashId);
+    }
   </script>
 </body>
 </html>
