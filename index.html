@@ -78,6 +78,10 @@
           <span>المحفوظات</span>
           <span id="savedCountBadge" class="px-1.5 py-0.2 rounded-full bg-taktik-green text-white text-[10px] font-bold">0</span>
         </button>
+        <button id="soundToggleBtn" type="button" aria-label="تبديل صوت النقر" title="صوت النقر" class="p-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-emerald-400 transition">
+          <svg id="soundOnIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+          <svg id="soundOffIcon" class="w-4 h-4 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>
+        </button>
         <button id="darkModeBtn" type="button" aria-label="تبديل الوضع الليلي" class="p-1.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 transition">
           <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
           <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
@@ -151,14 +155,17 @@
   <section class="bg-slate-900 text-white border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3">
       <div class="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-taktik-green"></span>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span class="w-2 h-2 rounded-full bg-taktik-green animate-pulse"></span>
           <h2 class="text-xs sm:text-sm font-extrabold text-slate-100">مركز المباريات والنتائج</h2>
+          <span id="liveApiBadge" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-emerald-400 border border-slate-700 font-bold">مباشر • API</span>
+          <button id="refreshLiveBtn" type="button" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold transition">تحديث الآن</button>
         </div>
-        <div class="flex items-center gap-1.5 text-xs">
+        <div class="flex items-center gap-1.5 text-xs flex-wrap">
           <button type="button" data-match-filter="all" class="match-filter-btn px-2.5 py-1 rounded bg-taktik-green text-white font-bold">الكل</button>
           <button type="button" data-match-filter="egy" class="match-filter-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold">الدوري المصري</button>
           <button type="button" data-match-filter="ucl" class="match-filter-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold">دوري أبطال أوروبا</button>
+          <button type="button" data-match-filter="laliga" class="match-filter-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 font-semibold">الدوري الإسباني</button>
         </div>
       </div>
       <div id="matchStrip" class="flex gap-3 overflow-x-auto no-scrollbar pb-1"></div>
@@ -179,7 +186,7 @@
 
     <!-- Standings View -->
     <section id="standingsView" class="hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
           <div class="bg-taktik-ink text-white px-4 py-3 flex items-center justify-between">
             <h2 class="font-extrabold text-sm sm:text-base">الدوري المصري الممتاز</h2>
@@ -202,6 +209,14 @@
             <span class="text-xs bg-emerald-600 px-2 py-0.5 rounded font-bold">الجولة 15</span>
           </div>
           <div id="fullEplStandings" class="overflow-x-auto"></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+          <div class="bg-taktik-ink text-white px-4 py-3 flex items-center justify-between">
+            <h2 class="font-extrabold text-sm sm:text-base">الدوري الإسباني (لا ليغا)</h2>
+            <span class="text-xs bg-amber-600 px-2 py-0.5 rounded font-bold">الجولة 17</span>
+          </div>
+          <div id="fullLaligaStandings" class="overflow-x-auto"></div>
         </div>
       </div>
     </section>
@@ -302,10 +317,11 @@
         <div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
           <div class="bg-taktik-ink text-white px-4 py-3 flex items-center justify-between">
             <h3 class="font-extrabold text-sm">ترتيب الدوري</h3>
-            <div class="flex gap-1 text-[11px]">
+            <div class="flex gap-1 text-[11px] flex-wrap">
               <button type="button" data-mini-league="egy" class="mini-league-btn px-2 py-0.5 rounded bg-taktik-green text-white font-bold">المصري</button>
               <button type="button" data-mini-league="ucl" class="mini-league-btn px-2 py-0.5 rounded bg-slate-700 text-slate-200 font-semibold">أبطال أوروبا</button>
               <button type="button" data-mini-league="epl" class="mini-league-btn px-2 py-0.5 rounded bg-slate-700 text-slate-200 font-semibold">الإنجليزي</button>
+              <button type="button" data-mini-league="laliga" class="mini-league-btn px-2 py-0.5 rounded bg-slate-700 text-slate-200 font-semibold">الإسباني</button>
             </div>
           </div>
           <div id="miniStandingsBox" class="p-2 overflow-x-auto"></div>
@@ -541,17 +557,21 @@
       }
     ];
 
-    const MATCHES = [
+    let MATCHES = [
       { league: "egy", leagueName: "الدوري المصري - ج11", home: "الجونة", away: "أبو قير للأسمدة", score: "5:00 م", status: "اليوم" },
       { league: "egy", leagueName: "الدوري المصري - ج11", home: "القناة", away: "الاتحاد السكندري", score: "8:00 م", status: "اليوم" },
       { league: "egy", leagueName: "الدوري المصري - ج11", home: "وادي دجلة", away: "سيراميكا كليوباترا", score: "8:00 م", status: "اليوم" },
       { league: "ucl", leagueName: "دوري أبطال أوروبا", home: "أرسنال", away: "ريال مدريد", score: "2 - 4", status: "انتهت" },
       { league: "ucl", leagueName: "دوري أبطال أوروبا", home: "برشلونة", away: "مانشستر سيتي", score: "2 - 1", status: "انتهت" },
       { league: "ucl", leagueName: "دوري أبطال أوروبا", home: "بوروسيا دورتموند", away: "إنتر ميلان", score: "2 - 1", status: "انتهت" },
-      { league: "ucl", leagueName: "دوري أبطال أوروبا", home: "ليفربول", away: "بورتو", score: "1 - 2", status: "انتهت" }
+      { league: "ucl", leagueName: "دوري أبطال أوروبا", home: "ليفربول", away: "بورتو", score: "1 - 2", status: "انتهت" },
+      { league: "laliga", leagueName: "الدوري الإسباني", home: "ريال مدريد", away: "أوساسونا", score: "5 - 0", status: "انتهت" },
+      { league: "laliga", leagueName: "الدوري الإسباني", home: "مالقا", away: "برشلونة", score: "0 - 6", status: "انتهت" },
+      { league: "laliga", leagueName: "الدوري الإسباني", home: "إشبيلية", away: "مالقا", score: "6 - 1", status: "انتهت" },
+      { league: "laliga", leagueName: "الدوري الإسباني", home: "أتلتيكو مدريد", away: "ريال بيتيس", score: "5 - 6", status: "انتهت" }
     ];
 
-    const EGY_STANDINGS = [
+    let EGY_STANDINGS = [
       { pos: 1, team: "بيراميدز", p: 11, w: 11, d: 0, l: 0, gd: "+21", pts: 33 },
       { pos: 2, team: "الأهلي", p: 11, w: 8, d: 2, l: 1, gd: "+11", pts: 26 },
       { pos: 3, team: "الزمالك", p: 11, w: 7, d: 2, l: 2, gd: "+7", pts: 23 },
@@ -564,7 +584,7 @@
       { pos: 10, team: "سموحة", p: 11, w: 4, d: 3, l: 4, gd: "0", pts: 15 }
     ];
 
-    const EPL_STANDINGS = [
+    let EPL_STANDINGS = [
       { pos: 1, team: "أرسنال", p: 15, w: 10, d: 4, l: 1, gd: "+13", pts: 34 },
       { pos: 2, team: "مانشستر سيتي", p: 15, w: 8, d: 4, l: 3, gd: "+10", pts: 28 },
       { pos: 3, team: "برايتون", p: 15, w: 8, d: 3, l: 4, gd: "+17", pts: 27 },
@@ -575,7 +595,7 @@
       { pos: 8, team: "تشيلسي", p: 15, w: 7, d: 2, l: 6, gd: "+3", pts: 23 }
     ];
 
-    const UCL_STANDINGS = [
+    let UCL_STANDINGS = [
       { pos: 1, team: "ريال مدريد", p: 6, w: 6, d: 0, l: 0, gd: "+12", pts: 18 },
       { pos: 2, team: "برشلونة", p: 6, w: 5, d: 0, l: 1, gd: "+12", pts: 15 },
       { pos: 3, team: "باريس سان جيرمان", p: 6, w: 4, d: 2, l: 0, gd: "+15", pts: 14 },
@@ -588,6 +608,19 @@
       { pos: 10, team: "أستون فيلا", p: 6, w: 3, d: 1, l: 2, gd: "+5", pts: 10 }
     ];
 
+    let LALIGA_STANDINGS = [
+      { pos: 1, team: "برشلونة", p: 17, w: 16, d: 0, l: 1, gd: "+50", pts: 48 },
+      { pos: 2, team: "ريال مدريد", p: 17, w: 13, d: 1, l: 3, gd: "+30", pts: 40 },
+      { pos: 3, team: "أتلتيكو مدريد", p: 17, w: 11, d: 2, l: 4, gd: "+15", pts: 35 },
+      { pos: 4, team: "ريال بيتيس", p: 16, w: 9, d: 4, l: 3, gd: "+5", pts: 31 },
+      { pos: 5, team: "إشبيلية", p: 16, w: 7, d: 5, l: 4, gd: "+5", pts: 26 },
+      { pos: 6, team: "ريال سوسيداد", p: 17, w: 8, d: 1, l: 8, gd: "-6", pts: 25 },
+      { pos: 7, team: "أثلتيك بلباو", p: 16, w: 6, d: 6, l: 4, gd: "+9", pts: 24 },
+      { pos: 8, team: "فياريال", p: 16, w: 7, d: 3, l: 6, gd: "+6", pts: 24 },
+      { pos: 9, team: "ديبورتيفو ألافيس", p: 16, w: 5, d: 6, l: 5, gd: "+1", pts: 21 },
+      { pos: 10, team: "راسينغ سانتاندير", p: 16, w: 6, d: 3, l: 7, gd: "-11", pts: 21 }
+    ];
+
     let state = {
       category: "all",
       search: "",
@@ -598,7 +631,8 @@
       savedIds: [],
       pollVotes: { pyram: 420, ahly: 510, zamalek: 315, other: 55 },
       userVoted: null,
-      activeArticleId: null
+      activeArticleId: null,
+      soundEnabled: true
     };
 
     try {
@@ -608,6 +642,8 @@
       if (voted) state.userVoted = voted;
       const dark = localStorage.getItem("taktik_dark");
       if (dark === "1") document.documentElement.classList.add("dark");
+      const snd = localStorage.getItem("taktik_sound");
+      if (snd === "0") state.soundEnabled = false;
     } catch (e) {}
 
     function saveLocal() {
@@ -631,6 +667,40 @@
       document.getElementById("moonIcon").classList.toggle("hidden", isDark);
     }
 
+    let _audioCtx = null;
+    function playClickSound() {
+      if (!state.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!_audioCtx) _audioCtx = new AudioCtx();
+        if (_audioCtx.state === "suspended") _audioCtx.resume();
+        const now = _audioCtx.currentTime;
+        const osc = _audioCtx.createOscillator();
+        const gain = _audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(640, now);
+        osc.frequency.exponentialRampToValueAtTime(240, now + 0.028);
+        gain.gain.setValueAtTime(0.055, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
+        osc.connect(gain);
+        gain.connect(_audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.03);
+      } catch (e) {}
+    }
+
+    function updateSoundIcons() {
+      const onIcon = document.getElementById("soundOnIcon");
+      const offIcon = document.getElementById("soundOffIcon");
+      const btn = document.getElementById("soundToggleBtn");
+      if (!onIcon || !offIcon || !btn) return;
+      onIcon.classList.toggle("hidden", !state.soundEnabled);
+      offIcon.classList.toggle("hidden", state.soundEnabled);
+      btn.classList.toggle("text-emerald-400", state.soundEnabled);
+      btn.classList.toggle("text-slate-400", !state.soundEnabled);
+    }
+
     function renderTicker() {
       const track = document.getElementById("tickerTrack");
       const items = ARTICLES.map(a => `<button type="button" data-open-id="${a.id}" class="hover:text-emerald-400 transition inline-flex items-center gap-2"><span class="text-taktik-green">&bull;</span><span>${a.title}</span></button>`).join("");
@@ -640,19 +710,26 @@
     function renderMatches() {
       const container = document.getElementById("matchStrip");
       const filtered = state.matchFilter === "all" ? MATCHES : MATCHES.filter(m => m.league === state.matchFilter);
-      container.innerHTML = filtered.map(m => `
-        <div class="shrink-0 w-56 bg-slate-800/90 border border-slate-700 rounded-lg px-3 py-2 flex flex-col gap-1">
+      container.innerHTML = filtered.map(m => {
+        const isLive = m.isLive || m.status === "جارية الآن";
+        const statusClass = isLive
+          ? "text-red-400 inline-flex items-center gap-1"
+          : (m.status === "انتهت" ? "text-emerald-400" : "text-amber-400");
+        const liveDot = isLive ? '<span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span>' : '';
+        return `
+        <div class="shrink-0 w-60 bg-slate-800/90 border ${isLive ? 'border-red-500/70' : 'border-slate-700'} rounded-lg px-3 py-2 flex flex-col gap-1">
           <div class="flex items-center justify-between text-[10px] text-slate-400 font-bold">
-            <span>${m.leagueName}</span>
-            <span class="${m.status === 'اليوم' ? 'text-amber-400' : 'text-emerald-400'}">${m.status}</span>
+            <span class="truncate">${m.leagueName}</span>
+            <span class="${statusClass}">${liveDot}${m.status}</span>
           </div>
           <div class="flex items-center justify-between text-xs font-bold text-white gap-2">
             <span class="truncate">${m.home}</span>
-            <span class="px-2 py-0.5 rounded bg-slate-900 text-emerald-400 font-extrabold shrink-0">${m.score}</span>
+            <span class="px-2 py-0.5 rounded bg-slate-900 ${isLive ? 'text-red-400' : 'text-emerald-400'} font-extrabold shrink-0">${m.score}</span>
             <span class="truncate text-left">${m.away}</span>
           </div>
         </div>
-      `).join("");
+      `;
+      }).join("");
     }
 
     function renderStandingsTable(rows, compact) {
@@ -687,7 +764,13 @@
 
     function renderMiniStandings() {
       const box = document.getElementById("miniStandingsBox");
-      const rows = state.miniLeague === "egy" ? EGY_STANDINGS : (state.miniLeague === "ucl" ? UCL_STANDINGS : EPL_STANDINGS);
+      const map = {
+        egy: EGY_STANDINGS,
+        ucl: UCL_STANDINGS,
+        epl: EPL_STANDINGS,
+        laliga: LALIGA_STANDINGS
+      };
+      const rows = map[state.miniLeague] || EGY_STANDINGS;
       box.innerHTML = renderStandingsTable(rows, true);
     }
 
@@ -695,6 +778,7 @@
       document.getElementById("fullEgyStandings").innerHTML = renderStandingsTable(EGY_STANDINGS, false);
       document.getElementById("fullUclStandings").innerHTML = renderStandingsTable(UCL_STANDINGS, false);
       document.getElementById("fullEplStandings").innerHTML = renderStandingsTable(EPL_STANDINGS, false);
+      document.getElementById("fullLaligaStandings").innerHTML = renderStandingsTable(LALIGA_STANDINGS, false);
     }
 
     function renderMostRead() {
@@ -1051,7 +1135,10 @@
       try {
         localStorage.setItem("taktik_dark", document.documentElement.classList.contains("dark") ? "1" : "0");
       } catch (e) {}
-      function updateLiveDate() {
+      updateDarkIcons();
+    });
+
+    function updateLiveDate() {
       const days = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
       const months = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
       const now = new Date();
@@ -1062,10 +1149,260 @@
       }
     }
 
-    updateLiveDate();
-    setInterval(updateLiveDate, 30000);
-    updateDarkIcons();
-    });
+
+    const TEAM_AR_MAP = {
+      "Pyramids": "بيراميدز",
+      "Al Ahly": "الأهلي",
+      "Zamalek": "الزمالك",
+      "Ceramica Cleopatra": "سيراميكا كليوباترا",
+      "ZED": "زد",
+      "Al Ittihad Alexandria": "الاتحاد السكندري",
+      "Al-Mokawloon al-Arab": "المقاولون العرب",
+      "Modern Sport": "مودرن سبورت",
+      "National Bank of Egypt": "البنك الأهلي",
+      "Smouha": "سموحة",
+      "Al Masry": "المصري",
+      "ENPPI": "إنبي",
+      "Ghazl El Mahalla": "غزل المحلة",
+      "Tala'ea El Gaish": "طلائع الجيش",
+      "Wadi Degla": "وادي دجلة",
+      "El Qanah": "القناة",
+      "Petrojet": "بتروجت",
+      "Abou Qir Fertilizers": "أبو قير للأسمدة",
+      "Asyut Petroleum": "بترول أسيوط",
+      "El Gouna": "الجونة",
+      "Arsenal": "أرسنال",
+      "Man City": "مانشستر سيتي",
+      "Manchester City": "مانشستر سيتي",
+      "Brighton": "برايتون",
+      "Brighton and Hove Albion": "برايتون",
+      "Liverpool": "ليفربول",
+      "Brentford": "برينتفورد",
+      "Hull City": "هال سيتي",
+      "Leeds": "ليدز يونايتد",
+      "Leeds United": "ليدز يونايتد",
+      "Chelsea": "تشيلسي",
+      "Aston Villa": "أستون فيلا",
+      "Newcastle": "نيوكاسل",
+      "Newcastle United": "نيوكاسل يونايتد",
+      "Bournemouth": "بورنموث",
+      "Tottenham": "توتنهام",
+      "Tottenham Hotspur": "توتنهام",
+      "Everton": "إيفرتون",
+      "Nottingham Forest": "نوتينغهام فورست",
+      "Fulham": "فولهام",
+      "Sunderland": "سندرلاند",
+      "Ipswich": "إيبسويتش تاون",
+      "Man United": "مانشستر يونايتد",
+      "Manchester United": "مانشستر يونايتد",
+      "Crystal Palace": "كريستال بالاس",
+      "Real Madrid": "ريال مدريد",
+      "Barcelona": "برشلونة",
+      "Paris SG": "باريس سان جيرمان",
+      "Paris Saint-Germain": "باريس سان جيرمان",
+      "Como": "كومو 1907",
+      "Real Betis": "ريال بيتيس",
+      "Dortmund": "بوروسيا دورتموند",
+      "Borussia Dortmund": "بوروسيا دورتموند",
+      "Sporting CP": "سبورتينغ لشبونة",
+      "Sporting Lisbon": "سبورتينغ لشبونة",
+      "Galatasaray": "غلطة سراي",
+      "Inter": "إنتر ميلان",
+      "Inter Milan": "إنتر ميلان",
+      "FC Porto": "بورتو",
+      "Porto": "بورتو",
+      "Club Brugge": "كلوب بروج",
+      "Villarreal": "فياريال",
+      "Fenerbahce": "فنربخشه",
+      "Bayern Munich": "بايرن ميونيخ",
+      "Atletico Madrid": "أتلتيكو مدريد",
+      "Napoli": "نابولي",
+      "AS Roma": "روما",
+      "Roma": "روما",
+      "Sevilla": "إشبيلية",
+      "Real Sociedad": "ريال سوسيداد",
+      "Athletic Bilbao": "أثلتيك بلباو",
+      "Athletic Club": "أثلتيك بلباو",
+      "Deportivo Alaves": "ديبورتيفو ألافيس",
+      "Alaves": "ديبورتيفو ألافيس",
+      "Racing Santander": "راسينغ سانتاندير",
+      "Osasuna": "أوساسونا",
+      "Espanyol": "إسبانيول",
+      "Valencia": "فالنسيا",
+      "Celta Vigo": "سيلتا فيغو",
+      "Getafe": "خيتافي",
+      "Elche": "إلتشي",
+      "Malaga": "مالقا",
+      "Rayo Vallecano": "رايو فايكانو",
+      "Levante": "ليفانتي",
+      "Deportivo La Coruna": "ديبورتيفو لاكورونيا",
+      "Girona": "جيرونا",
+      "Mallorca": "مايوركا",
+      "Las Palmas": "لاس بالماس"
+    };
+
+    function trTeam(name) {
+      if (!name) return "";
+      return TEAM_AR_MAP[name] || name;
+    }
+
+    async function fetchTable(leagueId, season) {
+      const url = `https://www.thesportsdb.com/api/v1/json/123/lookuptable.php?l=${leagueId}&s=${season}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("API error");
+      const data = await res.json();
+      if (!data || !Array.isArray(data.table) || data.table.length === 0) return null;
+      return data.table.slice(0, 12).map((row, idx) => {
+        const gdNum = Number(row.intGoalDifference || 0);
+        return {
+          pos: Number(row.intRank || idx + 1),
+          team: trTeam(row.strTeam),
+          p: Number(row.intPlayed || 0),
+          w: Number(row.intWin || 0),
+          d: Number(row.intDraw || 0),
+          l: Number(row.intLoss || 0),
+          gd: gdNum > 0 ? `+${gdNum}` : `${gdNum}`,
+          pts: Number(row.intPoints || 0)
+        };
+      });
+    }
+
+    function formatUpcomingMatch(ev) {
+      const nowMs = Date.now();
+      let kickoffMs = null;
+      if (ev.dateEvent) {
+        const timePart = ev.strTime ? ev.strTime.slice(0, 8) : "18:00:00";
+        const parsed = Date.parse(`${ev.dateEvent}T${timePart}Z`);
+        if (!Number.isNaN(parsed)) kickoffMs = parsed;
+      }
+
+      // Live window: from kickoff up to 115 minutes after kickoff
+      if (kickoffMs !== null && nowMs >= kickoffMs && nowMs <= kickoffMs + 115 * 60 * 1000) {
+        return {
+          score: "مباشر",
+          status: "جارية الآن",
+          isLive: true
+        };
+      }
+
+      if (kickoffMs !== null) {
+        const dt = new Date(kickoffMs);
+        const now = new Date(nowMs);
+        const isToday = dt.toDateString() === now.toDateString();
+        const timeFormatted = dt.toLocaleTimeString("ar-EG", { hour: "numeric", minute: "2-digit" });
+        const dateFormatted = isToday
+          ? "اليوم"
+          : dt.toLocaleDateString("ar-EG", { day: "numeric", month: "short" });
+        return {
+          score: timeFormatted,
+          status: dateFormatted,
+          isLive: false
+        };
+      }
+
+      return {
+        score: ev.strTime ? ev.strTime.slice(0, 5) : "قريباً",
+        status: ev.dateEvent || "قادمة",
+        isLive: false
+      };
+    }
+
+    async function fetchLeagueEvents(leagueId, leagueCode, leagueLabel) {
+      const [pastRes, nextRes] = await Promise.allSettled([
+        fetch(`https://www.thesportsdb.com/api/v1/json/123/eventspastleague.php?id=${leagueId}`),
+        fetch(`https://www.thesportsdb.com/api/v1/json/123/eventsnextleague.php?id=${leagueId}`)
+      ]);
+      const items = [];
+      if (nextRes.status === "fulfilled" && nextRes.value.ok) {
+        const d = await nextRes.value.json();
+        if (d && Array.isArray(d.events)) {
+          d.events.slice(0, 5).forEach(ev => {
+            const info = formatUpcomingMatch(ev);
+            items.push({
+              league: leagueCode,
+              leagueName: leagueLabel,
+              home: trTeam(ev.strHomeTeam),
+              away: trTeam(ev.strAwayTeam),
+              score: info.score,
+              status: info.status,
+              isLive: info.isLive
+            });
+          });
+        }
+      }
+      if (pastRes.status === "fulfilled" && pastRes.value.ok) {
+        const d = await pastRes.value.json();
+        if (d && Array.isArray(d.events)) {
+          d.events.slice(0, 4).forEach(ev => {
+            const hs = ev.intHomeScore ?? "-";
+            const as = ev.intAwayScore ?? "-";
+            items.push({
+              league: leagueCode,
+              leagueName: leagueLabel,
+              home: trTeam(ev.strHomeTeam),
+              away: trTeam(ev.strAwayTeam),
+              score: `${hs} - ${as}`,
+              status: "انتهت",
+              isLive: false
+            });
+          });
+        }
+      }
+      // Put live matches first, then upcoming, then finished
+      items.sort((a, b) => (b.isLive ? 1 : 0) - (a.isLive ? 1 : 0));
+      return items;
+    }
+
+    async function syncLiveSportsData(manual = false) {
+      const badge = document.getElementById("liveApiBadge");
+      if (badge) badge.textContent = "جاري التحديث...";
+      try {
+        const [egyT, eplT, uclT, laligaT, egyM, uclM, laligaM] = await Promise.allSettled([
+          fetchTable(4829, "2026-2027"),
+          fetchTable(4328, "2026-2027"),
+          fetchTable(4480, "2026-2027"),
+          fetchTable(4335, "2026-2027"),
+          fetchLeagueEvents(4829, "egy", "الدوري المصري"),
+          fetchLeagueEvents(4480, "ucl", "دوري أبطال أوروبا"),
+          fetchLeagueEvents(4335, "laliga", "الدوري الإسباني")
+        ]);
+
+        let updated = false;
+        if (egyT.status === "fulfilled" && egyT.value) { EGY_STANDINGS = egyT.value; updated = true; }
+        if (eplT.status === "fulfilled" && eplT.value) { EPL_STANDINGS = eplT.value; updated = true; }
+        if (uclT.status === "fulfilled" && uclT.value) { UCL_STANDINGS = uclT.value; updated = true; }
+        if (laligaT.status === "fulfilled" && laligaT.value) { LALIGA_STANDINGS = laligaT.value; updated = true; }
+
+        const combinedMatches = [];
+        if (egyM.status === "fulfilled" && Array.isArray(egyM.value)) combinedMatches.push(...egyM.value);
+        if (uclM.status === "fulfilled" && Array.isArray(uclM.value)) combinedMatches.push(...uclM.value);
+        if (laligaM.status === "fulfilled" && Array.isArray(laligaM.value)) combinedMatches.push(...laligaM.value);
+        if (combinedMatches.length > 0) {
+          MATCHES = combinedMatches;
+          updated = true;
+        }
+
+        if (updated) {
+          renderMatches();
+          renderMiniStandings();
+          if (state.category === "standings") renderFullStandings();
+          if (badge) {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, "0");
+            const mm = String(now.getMinutes()).padStart(2, "0");
+            badge.textContent = `محدّث ${hh}:${mm} • API`;
+          }
+          if (manual) showToast("تم تحديث الترتيب والمباريات بنجاح");
+        } else if (badge) {
+          badge.textContent = "البيانات الحالية";
+        }
+      } catch (err) {
+        if (badge) badge.textContent = "البيانات الحالية";
+        if (manual) showToast("تعذر الاتصال بـ API حالياً، يتم عرض آخر بيانات محفوظة");
+      }
+    }
+
+    document.getElementById("refreshLiveBtn").addEventListener("click", () => syncLiveSportsData(true));
 
     document.getElementById("closeModalBtn").addEventListener("click", () => {
       document.getElementById("articleModal").classList.add("hidden");
@@ -1104,13 +1441,39 @@
       document.body.removeChild(ta);
     }
 
+    document.getElementById("soundToggleBtn").addEventListener("click", () => {
+      state.soundEnabled = !state.soundEnabled;
+      try {
+        localStorage.setItem("taktik_sound", state.soundEnabled ? "1" : "0");
+      } catch (e) {}
+      updateSoundIcons();
+      if (state.soundEnabled) {
+        playClickSound();
+        showToast("تم تفعيل صوت النقر");
+      } else {
+        showToast("تم كتم صوت النقر");
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("#soundToggleBtn")) return;
+      if (e.target.closest("button, [data-open-id], [data-save-id], [data-poll-key], a")) {
+        playClickSound();
+      }
+    });
+
+    updateLiveDate();
+    setInterval(updateLiveDate, 30000);
     updateDarkIcons();
+    updateSoundIcons();
     renderTicker();
     renderMatches();
     renderMiniStandings();
     renderMostRead();
     renderPoll();
     renderMainContent();
+    syncLiveSportsData(false);
+    setInterval(() => syncLiveSportsData(false), 300000);
   </script>
 </body>
 </html>
